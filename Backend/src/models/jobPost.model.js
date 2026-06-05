@@ -3,12 +3,7 @@ import mongoose from 'mongoose'
 const jobPostSchema = new mongoose.Schema({
     recruiterId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'recruiter',
-        required: true,
-    },
-    companyName: {
-        type: String,
-        trim: true,
+        ref: 'Recruiter',
         required: true,
     },
     title: {
@@ -50,11 +45,5 @@ const jobPostSchema = new mongoose.Schema({
     }
 }, { timestamps: true })
 
-jobPostSchema.pre('save', async function (next) {
-    const recruiter = await mongoose.model('recruiter').findById(this.recruiterId);
-    this.companyName = recruiter.companyName;
-    next();
-});
-
-const jobPost = mongoose.model('jobPost', jobPostSchema)
+const jobPost = mongoose.model('JobPost', jobPostSchema)
 export { jobPost }

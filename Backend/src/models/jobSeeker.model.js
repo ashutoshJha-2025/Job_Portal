@@ -32,5 +32,5 @@ const jobSeekerSchema = new mongoose.Schema({
     }]
 }, { timestamps: true })
 
-const jobSeeker = mongoose.model('jobSeeker', jobSeekerSchema)
+const jobSeeker = mongoose.model('JobSeeker', jobSeekerSchema)
 export { jobSeeker }

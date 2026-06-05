@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar.jsx";
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import FindJob from './pages/FindJob.jsx';
+import MyPosts from './pages/MyPosts.jsx';
 import { UserProvider } from './context/UserContext.jsx';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/profile/sign-in" element={<Login />} />
         <Route path="/profile/register" element={<Register />} />
+        <Route path="/my-posts" element={<MyPosts />} />
       </Routes>
     </UserProvider>
   )

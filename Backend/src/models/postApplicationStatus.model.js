@@ -3,12 +3,12 @@ import mongoose from "mongoose";
 const postApplicationStatusSchema = new mongoose.Schema({
     jobSeekerId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'jobSeeker',
+        ref: 'JobSeeker',
         required: true,
     },
     jobPostId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'jobPost',
+        ref: 'JobPost',
         required: true,
     },
     status: {
@@ -18,5 +18,5 @@ const postApplicationStatusSchema = new mongoose.Schema({
     }
 })
 
-const postApplicationStatus = mongoose.model('postApplicationStatus', postApplicationStatusSchema)
+const postApplicationStatus = mongoose.model('PostApplicationStatus', postApplicationStatusSchema)
 export { postApplicationStatus }

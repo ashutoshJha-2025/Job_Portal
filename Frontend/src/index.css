@@ -13,21 +13,3 @@ body,
   overflow-x: hidden;
   background: linear-gradient(135deg, #f0f4ff 0%, #faf5ff 50%, #f0fdf4 100%)
 }
-
-.name-wrapper {
-  overflow: hidden;
-  width: 0;
-  animation: expandName 1s ease-out forwards;
-}
-
-@keyframes expandName {
-  from {
-    width: 0;
-    opacity: 0;
-  }
-
-  to {
-    width: 152px;
-    opacity: 1;
-  }
-}

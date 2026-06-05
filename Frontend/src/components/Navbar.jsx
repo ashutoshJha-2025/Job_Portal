@@ -24,7 +24,7 @@ const Navbar = () => {
                 <div className="flex text-md font-light gap-4 items-center justify-around ">
                     <NavButtons route='/' title='Find job' />
                     <NavButtons route='/profile' title='Profile' />
-                    {user.role === 'recruiter' ? (
+                    {user.role === 'Recruiter' ? (
                         <NavButtons route='/my-posts' title='My Posts' />
                     ) : (
                         <>
@@ -43,17 +43,13 @@ const Navbar = () => {
                         <h1 className="text-md font-medium">{user.location}</h1>
                     </div>
 
-                    <div className="flex items-center -space-x-5">
-                        <div
-                            onClick={() => navigate('/profile')}
-                            className="flex items-center justify-center object-center w-10 h-10 rounded-full border border-white bg-[#141414] z-1 cursor-pointer"
-                        >
-                            <img src={userIcon} alt="user-icon" className="w-7" />
-                        </div>
-                        <div className={`bg-linear-to-r from-indigo-700 to-indigo-900 flex items-center justify-end rounded-full name-wrapper ${!user.username ? 'hidden' : ''} `}>
-                            <h2 className='px-3 py-1 '>{user.username}</h2>
-                        </div>
+                    <div
+                        onClick={() => navigate('/profile')}
+                        className="flex items-center justify-center object-center w-10 h-10 rounded-full border border-white bg-[#141414] z-1 cursor-pointer"
+                    >
+                        <img src={userIcon} alt="user-icon" className="w-7" />
                     </div>
+
 
                     <div className="flex items-center justify-center object-center w-9 h-9 rounded-full border border-white bg-[#141414] z-1 cursor-pointer">
                         <img src={notificationIcon} alt="user-icon" className="w-6" />
