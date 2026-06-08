@@ -28,9 +28,9 @@ const jobSeekerSchema = new mongoose.Schema({
     },
     appliedJobs: [{
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'jobPost'
+        ref: 'JobPost'
     }]
 }, { timestamps: true })
 
-const jobSeeker = mongoose.model('JobSeeker', jobSeekerSchema)
+const jobSeeker = mongoose.models.JobSeeker || mongoose.model('JobSeeker', jobSeekerSchema) 
 export { jobSeeker }

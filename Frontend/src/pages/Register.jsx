@@ -17,7 +17,7 @@ const Register = () => {
                 setFormData({ username: '', email: '', role: '', password: '' })
             }, 1000)
         } catch (error) {
-            showError(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || 'Invalid credentials')
+            showError(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')
         }
     }
 

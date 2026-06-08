@@ -34,8 +34,9 @@ const MyPosts = () => {
                 withCredentials: true,
             })
             showSuccess(response?.data?.message)
+            resetFormData()
         } catch (error) {
-            showError(error.response?.data?.message || error.response?.data?.errors[0]?.msg || 'Invalid credentials')
+            showError(error.response?.data?.message || error.response?.data?.errors[0]?.msg || error.message || 'Invalid credentials')
         }
     }
 
@@ -87,8 +88,7 @@ const MyPosts = () => {
                                         onClick={() => (
                                             saveProfile(),
                                             setTimeout(() => (
-                                                setCreatingPost(false),
-                                                resetFormData()
+                                                setCreatingPost(false)
                                             ), 1000))}
                                         className="px-4 py-2 cursor-pointer rounded-xl text-sm font-medium text-indigo-600 bg-indigo-100 hover:bg-indigo-200 border border-indigo-300 transition-all">Save</button>
                                 </div>

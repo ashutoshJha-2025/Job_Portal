@@ -54,10 +54,15 @@ userSchema.methods.generateRefreshToken = async function () {
             expiresIn: process.env.REFRESH_TOKEN_EXPIRY
         }
     )
-}
+}   
 
 userSchema.methods.isRefreshTokenCorrect = async function (token) {
-    return await bcrypt.compare(token, this.refreshToken)
+    try {
+        return await bcrypt.compare(token, this.refreshToken)
+    } catch (error) {
+        console.log("Refresh token compare error:", error)
+        return false
+    }
 }
 
 userSchema.methods.isPasswordCorrect = async function (password) {

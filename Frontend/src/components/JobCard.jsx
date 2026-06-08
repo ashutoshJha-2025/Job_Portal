@@ -1,11 +1,14 @@
+import { useNavigate } from 'react-router-dom';
 
 
 const JobCard = ({ data, color = '#E1F3FF' }) => {
+    const navigate = useNavigate()
     const dateFormat = new Date(data.createdAt).toLocaleDateString("en-US", {
         day: "2-digit",
         month: "short",
         year: "numeric",
     });
+
 
     return (
         <>
@@ -33,7 +36,9 @@ const JobCard = ({ data, color = '#E1F3FF' }) => {
                         <h1 className='text-lg font-semibold'>₹{data.salary}/month</h1>
                         <span className='text-gray-500 text-md'>{data.location}</span>
                     </div>
-                    <h1 className='bg-black text-white font-medium text-md rounded-full px-4 py-1.5 cursor-pointer'>Details</h1>
+                    <h1
+                        onClick={() => navigate(`/jobcard-details/${data._id}`, { state: data })}
+                        className='bg-black text-white font-medium text-md rounded-full px-4 py-1.5 cursor-pointer'>Details</h1>
                 </div>
             </div>
         </>

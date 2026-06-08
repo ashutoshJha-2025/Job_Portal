@@ -45,20 +45,29 @@ async function createJobPost(req, res) {
     } catch (error) {
         res.status(500).json({
             message: 'Error creating job post',
+            error
         })
     }
 }
 
 async function getAllJobPost(req, res) {
     try {
-        const allJobPost = await jobPost.find().populate('recruiterId', 'companyName')
+        const allJobPost = await jobPost.find().populate({
+            path: 'recruiterId',
+            select: 'companyName userId',
+            populate: {
+                path: 'userId',
+                select: 'username email'
+            }
+        })
         res.status(200).json({
             message: 'All Job Post',
             allJobPost
         })
     } catch (error) {
         res.status(500).json({
-            message: 'Error fetching job posts'
+            message: 'Error fetching job posts',
+            error
         })
     }
 }
@@ -73,7 +82,14 @@ async function getMyJobPost(req, res) {
 
         const allMyJobPost = await jobPost
             .find({ recruiterId: recruiterData._id })
-            .populate('recruiterId', 'companyName')
+            .populate({
+                path: 'recruiterId',
+                select: 'companyName userId',
+                populate: {
+                    path: 'userId',
+                    select: 'username email'
+                }
+            })
 
         res.status(200).json({
             message: 'All Job Post',

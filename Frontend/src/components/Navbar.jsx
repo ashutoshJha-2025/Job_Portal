@@ -5,6 +5,7 @@ import notificationIcon from '../assets/notificationIcon.png'
 import NavButtons from "./NavButtons.jsx";
 import { useNavigate } from "react-router-dom";
 import { useUserContext } from "../context/UserContext.jsx";
+import { showInfo } from '../components/ToastMessageBox.jsx'
 
 const Navbar = () => {
     const navigate = useNavigate()
@@ -51,7 +52,9 @@ const Navbar = () => {
                     </div>
 
 
-                    <div className="flex items-center justify-center object-center w-9 h-9 rounded-full border border-white bg-[#141414] z-1 cursor-pointer">
+                    <div
+                        onClick={() => showInfo('Feature available soon')}
+                        className="flex items-center justify-center object-center w-9 h-9 rounded-full border border-white bg-[#141414] z-1 cursor-pointer">
                         <img src={notificationIcon} alt="user-icon" className="w-6" />
                     </div>
                 </div>

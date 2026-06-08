@@ -6,13 +6,6 @@ import axios from 'axios'
 import { showError, showSuccess } from '../components/ToastMessageBox.jsx'
 import { useUserContext } from '../context/UserContext.jsx'
 
-const STATUS_STYLES = {
-    Applied: 'bg-blue-100 text-blue-700 border border-blue-200',
-    Shortlisted: 'bg-amber-100 text-amber-700 border border-amber-200',
-    Hired: 'bg-emerald-100 text-emerald-700 border border-emerald-200',
-    Rejected: 'bg-red-100 text-red-600 border border-red-200',
-}
-
 const Profile = () => {
     const navigate = useNavigate()
     const { setUser } = useUserContext()
@@ -29,7 +22,21 @@ const Profile = () => {
     const [newSkill, setNewSkill] = useState('')
     const [resumeFile, setResumeFile] = useState(null)
     const fileInputRef = useRef(null)
-
+    const [appliedJobs, setAppliedJobs] = useState([])
+    const STATUS_STYLES = {
+        Applied: 'bg-blue-100 text-blue-700 border border-blue-200',
+        Shortlisted: 'bg-amber-100 text-amber-700 border border-amber-200',
+        Hired: 'bg-emerald-100 text-emerald-700 border border-emerald-200',
+        Rejected: 'bg-red-100 text-red-600 border border-red-200',
+    }
+    const getMyAppliedJobs = async () => {
+        try {
+            const result = await axios.get('http://localhost:5000/api/job-application/applied-jobs', { withCredentials: true })
+            setAppliedJobs(result?.data?.jobs)
+        } catch (error) {
+            console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')
+        }
+    }
     async function getMe() {
         try {
             const response = await axios.get('http://localhost:5000/api/auth/get-me', { withCredentials: true })
@@ -40,7 +47,7 @@ const Profile = () => {
                 location: response?.data?.additionalInfo?.location,
             })
         } catch (error) {
-            showError(error.response?.data?.message || error.response?.data?.errors[0]?.msg || 'Invalid credentials')
+            console.log(error.response?.data?.message || error.response?.data?.errors[0]?.msg || error.message || 'Invalid credentials')
         }
     }
 
@@ -49,10 +56,10 @@ const Profile = () => {
             const response = await axios.post('http://localhost:5000/api/auth/logout', {}, { withCredentials: true })
             showSuccess('Logged out successfully')
             setUser({ username: null, role: null, location: null, businessSector: null })
-            localStorage.clear('user')
-            navigate('/')
+            localStorage.removeItem('user')
+            navigate('/profile')
         } catch (error) {
-            showError(error.response?.data?.message || error.response?.data?.errors[0]?.msg || 'Unauthorized user, login / register to continue !')
+            showError(error.response?.data?.message || error.response?.data?.errors[0]?.msg || error.message || 'Unauthorized user, login / register to continue !')
         }
     }
 
@@ -117,7 +124,7 @@ const Profile = () => {
         }
     }
 
-    useEffect(() => { getMe() }, [saveProfile])
+    useEffect(() => { getMe(), getMyAppliedJobs() }, [])
 
     return (
         <div id="profile-page" className="w-full min-h-screen pb-10">
@@ -163,7 +170,7 @@ const Profile = () => {
                             {data?.user?.username
                                 ?.split(' ')
                                 .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-                                .join(' ') || null}
+                                .join(' ') || 'Login/register to get profile'}
                         </h1>
 
                         <p className="text-indigo-600 font-medium text-sm mt-0.5">{data?.additionalInfo?.fieldOfExpertise || data?.additionalInfo?.companyName}</p>
@@ -216,13 +223,13 @@ const Profile = () => {
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            {data?.additionalInfo?.appliedJobs?.map((job, i) => (
+                                            {appliedJobs.map((job, i) => (
                                                 <tr key={job.id || `${job._id}-${i}`} className={`border-b border-slate-50 hover:bg-slate-50 transition-colors ${i % 2 === 0 ? '' : 'bg-slate-50/40'}`}>
-                                                    <td className="py-3 px-2 font-medium text-slate-800"></td>
-                                                    <td className="py-3 px-2 text-slate-500"></td>
-                                                    <td className="py-3 px-2 text-slate-400"></td>
+                                                    <td className="py-3 px-2 font-medium text-slate-800">{job?.jobPostId?.title}</td>
+                                                    <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.recruiterId?.companyName}</td>
+                                                    <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.jobType}</td>
                                                     <td className="py-3 px-2">
-                                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUS_STYLES[job.status] || 'bg-slate-100 text-slate-600 border border-slate-200'}`}></span>
+                                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUS_STYLES[job.status] || 'bg-slate-100 text-slate-600 border border-slate-200'}`}>{job?.status}</span>
                                                     </td>
                                                 </tr>
                                             ))}
@@ -290,7 +297,14 @@ const Profile = () => {
                                 {(data?.additionalInfo?.resumeUrl && data?.additionalInfo?.resumeUrl !== "") ? (
                                     <div className="flex items-center gap-3 p-3 bg-emerald-50 rounded-xl border border-emerald-100">
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-sm font-medium text-emerald-800 truncate">resume.pdf</p>
+                                            <a
+                                                href={data?.additionalInfo?.resumeUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block w-full truncate text-sm font-medium text-emerald-800"
+                                            >
+                                                {data?.additionalInfo?.resumeUrl}
+                                            </a>
                                         </div>
                                     </div>
                                 ) : (

@@ -9,6 +9,8 @@ import Register from './pages/Register.jsx'
 import FindJob from './pages/FindJob.jsx';
 import MyPosts from './pages/MyPosts.jsx';
 import { UserProvider } from './context/UserContext.jsx';
+import JobCardDetail from './pages/JobCardDetail.jsx';
+import AppliedJob from './pages/AppliedJob.jsx';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
         <Route path="/profile/sign-in" element={<Login />} />
         <Route path="/profile/register" element={<Register />} />
         <Route path="/my-posts" element={<MyPosts />} />
+        <Route path="/jobcard-details/:id" element={<JobCardDetail />} />
+        <Route path="/applied-jobs" element={<AppliedJob />} />
       </Routes>
     </UserProvider>
   )

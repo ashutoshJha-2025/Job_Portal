@@ -6,13 +6,139 @@ import JobCard from '../components/JobCard.jsx'
 import LottieIcon from '../components/LottieIcon.jsx'
 import enterIcon from '../assets/enterIconAnimation.json'
 import axios from 'axios'
+import { showInfo } from '../components/ToastMessageBox.jsx'
 
 const FindJob = () => {
     const defaultJobCards = [
-        { createdAt: '20 May, 2023', companyName: 'Amazon', title: 'Senior UI/UX Designer', jobRequirements: ['React', 'Figma'], salary: '1800', location: 'Mumbai', color: '#FFE0CB', status: 'Open', jobType: 'Intern' },
-        { createdAt: '21 May, 2023', companyName: 'Google', title: 'Software Engineer', jobRequirements: ['JavaScript', 'Node.js'], salary: '2500', location: 'Bangalore', color: '#D5F6ED', status: 'Open', jobType: 'Full-time' },
-        { createdAt: '22 May, 2023', companyName: 'Microsoft', title: 'Product Manager', jobRequirements: ['Agile', 'Leadership'], salary: '3000', location: 'Hyderabad', color: '#E2DBFA', status: 'Open', jobType: 'Part-time' },
-        { createdAt: '23 May, 2023', companyName: 'Apple', title: 'Data Scientist', jobRequirements: ['Python', 'Machine Learning'], salary: '3500', location: 'Pune', color: '#ECEFF6', status: 'Open', jobType: 'Full-time' },
+        {
+            _id: "24casmkcksdc41148108sc",
+            color: '#FFE0CB',
+            recruiterId: {
+                _id: "rec123456",
+
+                companyName: "Google",
+
+                userId: {
+                    _id: "user123456",
+                    username: "john",
+                    email: "john@gmail.com",
+                },
+            },
+
+            title: "Software Engineer",
+            description: "",
+            location: "Bangalore",
+            jobRequirements: ["JavaScript", "Node.js"],
+            salary: 2500,
+            jobType: "Full-time",
+            status: "Closed",
+            createdAt: "2023-05-21T10:00:00.000Z",
+            updatedAt: "2023-05-21T10:00:00.000Z",
+        },
+
+        {
+            _id: "3scdcdscdc1878s7wsww78",
+            color: '#D5F6ED',
+            recruiterId: {
+                _id: "rec789456",
+
+                companyName: "Microsoft",
+
+                userId: {
+                    _id: "user789456",
+                    username: "mike",
+                    email: "mike@gmail.com",
+                },
+            },
+
+            title: "Product Manager",
+            description: "",
+            location: "Hyderabad",
+            jobRequirements: ["Agile", "Leadership"],
+            salary: 3000,
+            jobType: "Part-time",
+            status: "Closed",
+            createdAt: "2023-05-22T10:00:00.000Z",
+            updatedAt: "2023-05-22T10:00:00.000Z",
+        },
+
+        {
+            _id: "4euiqiwoqijdxnc792q102",
+            color: '#E2DBFA',
+            recruiterId: {
+                _id: "rec456123",
+
+                companyName: "Apple",
+
+                userId: {
+                    _id: "user456123",
+                    username: "appledev",
+                    email: "apple@gmail.com",
+                },
+            },
+
+            title: "Data Scientist",
+            description: "",
+            location: "Pune",
+            jobRequirements: ["Python", "Machine Learning"],
+            salary: 3500,
+            jobType: "Full-time",
+            status: "Closed",
+            createdAt: "2023-05-23T10:00:00.000Z",
+            updatedAt: "2023-05-23T10:00:00.000Z",
+        },
+
+        {
+            _id: "5euiqi7480jdxnc792q102",
+            color: '#ECEFF6',
+            recruiterId: {
+                _id: "rec852741",
+
+                companyName: "Tesla",
+
+                userId: {
+                    _id: "user852741",
+                    username: "elon",
+                    email: "elon@tesla.com",
+                },
+            },
+
+            title: "Autonomous Vehicle Engineer",
+            description: "",
+            location: "Delhi",
+            jobRequirements: ["Python", "ROS"],
+            salary: 8000,
+            jobType: "Remote",
+            status: "Closed",
+            createdAt: "2024-06-05T10:00:00.000Z",
+            updatedAt: "2024-06-05T10:00:00.000Z",
+        },
+
+        {
+            _id: "6euiqi4585jdxnc792q102",
+            color: '#E1F3FF',
+            recruiterId: {
+                _id: "rec963852",
+
+                companyName: "SpaceX",
+
+                userId: {
+                    _id: "user963852",
+                    username: "spacexuser",
+                    email: "spacex@gmail.com",
+                },
+            },
+
+            title: "Payload Specialist",
+            description: "",
+            location: "Chennai",
+            jobRequirements: ["Physics", "Astronomy"],
+            salary: 16000,
+            jobType: "Part-time",
+            status: "Closed",
+            createdAt: "2025-12-12T10:00:00.000Z",
+            updatedAt: "2025-12-12T10:00:00.000Z",
+        }
     ]
     const colors = ['#FFE0CB', '#D5F6ED', '#E2DBFA', '#ECEFF6', '#E1F3FF', '#FAE2F2']
     const [allPost, setAllPost] = useState([])
@@ -121,7 +247,7 @@ const FindJob = () => {
 
                     <div className='h-[60%] border border-[#363636]' />
 
-                    <div onClick={() => getWithFilters()}>
+                    <div onClick={() => showInfo('Feature available soon')}>
                         <LottieIcon animationData={enterIcon} className='pointer' />
                     </div>
                 </div>
@@ -131,16 +257,17 @@ const FindJob = () => {
 
                     <div className='flex gap-5 h-10 items-center '>
                         <h1 className='text-[28px] font-bold text-black'>Recommended jobs</h1>
-                        <span className=' border border-gray-700 rounded-full text-md px-3 py-1 text-black font-bold'>{allPost.length + 4}</span>
+                        <span className=' border border-gray-700 rounded-full text-md px-3 py-1 text-black font-bold'>{allPost.length + defaultJobCards.length}</span>
                     </div>
 
                     <div className='flex flex-wrap gap-10'>
-                        {defaultJobCards.map((job, index) => (
-                            <JobCard key={index} data={job} color={colors[Math.floor(Math.random() * colors.length)]} />
-                        ))}
+
 
                         {allPost.map((job, index) => (
-                            <JobCard key={index} data={job} color={colors[Math.floor(Math.random() * colors.length)]} />
+                            <JobCard key={index} data={job} color={colors[index % colors.length]} />
+                        ))}
+                        {defaultJobCards.map((job, index) => (
+                            <JobCard key={index} data={job} color={colors[index % colors.length]} />
                         ))}
 
                     </div>
