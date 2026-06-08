@@ -20,8 +20,8 @@ const JobCard = ({ data, color = '#E1F3FF' }) => {
                         <span className={`px-3.5 py-1.5 rounded-[20px] text-sm font-semibold border ${data.status === 'Open' ? "bg-[#C8F7DC] text-[#0F8A4B] border-[#8EE4AF]" : "bg-[#FFE0E0] text-[#C0392B] border-[#F5B7B1]"}`}>{data.status}</span>
                     </div>
                     <div className="w-full flex flex-col items-start">
-                        <span className='text-[16px] font-semibold'>{data?.recruiterId?.companyName || data?.companyName}</span>
-                        <h1 className='text-2xl font-semibold '>{data.title}</h1>
+                        <span className='text-[16px] max-[360px]:text-sm font-semibold'>{data?.recruiterId?.companyName || data?.companyName}</span>
+                        <h1 className='text-2xl font-semibold max-[360px]:text-lg '>{data.title}</h1>
                     </div>
                     <div className='w-full flex flex-wrap gap-2' >
                         {data.jobRequirements.map((requirement, index) => (
@@ -31,14 +31,14 @@ const JobCard = ({ data, color = '#E1F3FF' }) => {
                     </div>
                 </div>
 
-                <div className='w-full h-[25%] flex items-center justify-between px-4'>
+                <div className='w-full h-[25%] flex items-center justify-between px-4 max-[360px]:gap-2'>
                     <div className='flex flex-col'>
-                        <h1 className='text-lg font-semibold'>₹{data.salary}/month</h1>
+                        <h1 className='text-lg font-semibold max-[360px]:text-md'>₹{data.salary}/month</h1>
                         <span className='text-gray-500 text-md'>{data.location}</span>
                     </div>
                     <h1
                         onClick={() => navigate(`/jobcard-details/${data._id}`, { state: data })}
-                        className='bg-black text-white font-medium text-md rounded-full px-4 py-1.5 cursor-pointer'>Details</h1>
+                        className='bg-black text-white font-medium text-md max-[360px]:text-sm rounded-full px-4 py-1.5 cursor-pointer'>Details</h1>
                 </div>
             </div>
         </>

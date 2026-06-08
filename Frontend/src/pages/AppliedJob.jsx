@@ -24,7 +24,7 @@ const AppliedJob = () => {
 
     return (
         <>
-            <div className="w-full h-full p-10">
+            <div className="w-full h-full p-10 max-sm:px-2">
 
                 {/* table of applied jobs */}
                 <div className={`bg-white rounded-2xl border border-slate-300 shadow-sm hover:shadow-md transition-shadow duration-300 `}>
@@ -48,8 +48,8 @@ const AppliedJob = () => {
                                 <tbody>
                                     {appliedJobs.map((job, i) => (
                                         <tr key={job.id || `${job._id}-${i}`} className={`border-b border-slate-50 hover:bg-slate-50 transition-colors ${i % 2 === 0 ? '' : 'bg-slate-50/40'}`}>
-                                            <td className="py-3 px-2 font-medium text-slate-800">{job?.jobPostId?.title}</td>
-                                            <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.recruiterId?.companyName}</td>
+                                            <td className="max-sm:text-xs py-3 px-2 font-medium text-slate-800">{job?.jobPostId?.title}</td>
+                                            <td className="max-sm:text-xs py-3 px-2 text-slate-500">{job?.jobPostId?.recruiterId?.companyName}</td>
                                             <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.location}</td>
                                             <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.salary}</td>
                                             <td className="py-3 px-2 text-slate-500">{job?.jobPostId?.jobType}</td>

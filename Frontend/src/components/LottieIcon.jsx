@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import Lottie from "lottie-react";
 
-const LottieIcon = ({ animationData, size = 80, className = 'default' }) => {
+const LottieIcon = ({ animationData, size = 80, cursor = 'default', className = '' }) => {
     const lottieRef = useRef();
 
     useEffect(() => {
@@ -19,8 +19,8 @@ const LottieIcon = ({ animationData, size = 80, className = 'default' }) => {
             style={{
                 width: size,
                 height: size,
-                cursor: className
             }}
+            className={` cursor-${cursor} ${className}`}
         >
             <Lottie
                 lottieRef={lottieRef}

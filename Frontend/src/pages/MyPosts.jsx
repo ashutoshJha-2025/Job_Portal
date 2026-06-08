@@ -52,7 +52,7 @@ const MyPosts = () => {
 
     return (
         <>
-            <div id="myPost-page" className="w-full h-full relative ">
+            <div id="myPost-page" className="w-full h-full relative flex flex-col gap-5">
 
                 {/* button */}
                 <div className="w-full  flex items-center justify-end">
@@ -60,7 +60,7 @@ const MyPosts = () => {
                 </div>
 
                 {getMyPost && getMyPost.length !== 0 ? (
-                    <div className="w-full flex flex-wrap gap-10 px-10">
+                    <div className="flex flex-wrap lg:gap-10 max-lg:gap-8 px-10">
                         {getMyPost.map((job, index) => (
                             <JobCard key={index} data={job} color={colors[Math.floor(Math.random() * colors.length)]} />
                         ))}
@@ -72,12 +72,12 @@ const MyPosts = () => {
                 {/* creating job post  page */}
                 {creatingPost ? (
                     <div className='w-screen h-screen backdrop-blur-xs bg-black/50 fixed top-0 left-0 z-50 flex items-center justify-center p-4'>
-                        <div className='max-w-2xl bg-[#ecf0ec] rounded-2xl border border-gray-500 shadow-sm p-6 w-full flex flex-col gap-5'>
+                        <div className='max-w-2xl bg-[#ecf0ec] rounded-2xl border border-gray-500 shadow-sm p-6 w-full flex flex-col gap-5 max-[450px]:px-2'>
 
                             {/* buttons */}
                             <div className="w-full flex justify-between items-center px-2">
-                                <h1 className='text-lg font-medium'>Create Job Post</h1>
-                                <div className=' flex items-center justify-around gap-4'>
+                                <h1 className='text-lg font-medium max-sm:text-sm'>Create Job Post</h1>
+                                <div className=' flex items-center justify-around gap-4 max-sm:gap-1'>
                                     <button
                                         onClick={() => (
                                             setCreatingPost(false),
@@ -95,7 +95,7 @@ const MyPosts = () => {
                             </div>
 
                             {/* editing info */}
-                            <div className="w-full py-4 px-8 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden flex flex-col gap-4">
+                            <div className="w-full py-4 px-8 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden flex flex-col gap-4 max-[450px]:px-4">
 
                                 {/* title */}
                                 <div className="flex flex-col gap-2">
@@ -129,7 +129,7 @@ const MyPosts = () => {
                                 </div>
 
                                 {/* location OR salary */}
-                                <div className="w-full flex items-center justify-between gap-5">
+                                <div className="w-full flex  items-center justify-between gap-5">
 
                                     <div className="w-[50%] flex flex-col gap-2">
                                         <label className="text-sm font-bold uppercase text-slate-400 flex gap-1">
@@ -162,9 +162,9 @@ const MyPosts = () => {
                                 </div>
 
                                 {/* requirements OR job type */}
-                                <div className="w-full flex items-center justify-between gap-5">
+                                <div className="w-full flex max-[450px]:flex-col items-center justify-between gap-5">
 
-                                    <div className="w-[50%] flex flex-col gap-2">
+                                    <div className="w-[50%] max-[450px]:w-full flex flex-col gap-2">
                                         <label className="text-sm font-bold uppercase text-slate-400 flex gap-1">
                                             Job Requirements
                                             <span className="text-emerald-400">*</span>
@@ -198,7 +198,7 @@ const MyPosts = () => {
                                         </div>
                                     </div>
 
-                                    <div className="w-[50%] flex flex-col gap-2">
+                                    <div className="w-[50%] max-[450px]:w-full flex flex-col gap-2">
                                         <label className="text-sm font-bold uppercase text-slate-400 flex gap-1">
                                             Job Type
                                             <span className="text-emerald-400">*</span>

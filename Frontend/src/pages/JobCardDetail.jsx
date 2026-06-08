@@ -84,7 +84,7 @@ const JobCardDetail = () => {
                 background: "linear-gradient(135deg, #fff7f2 0%, #fef3ec 50%, #fde8d8 100%)",
                 fontFamily: "'Georgia', 'Palatino Linotype', serif",
             }}>
-                <div className="w-3xl h-full p-5">
+                <div className="w-3xl max-sm:w-screen h-full sm:p-5 max-sm:py-2">
 
                     {/* Top nav */}
                     <div className="w-full flex items-center justify-between">
@@ -136,7 +136,7 @@ const JobCardDetail = () => {
                             <div className="absolute -bottom-6 -left-6 w-24 h-24 rounded-full bg-orange-300/20" />
 
                             <div className="relative z-10">
-                                <div className="flex items-center justify-between">
+                                <div className="flex items-center justify-between max-[400px]:gap-10">
                                     <p className="text-xs text-stone-400 font-semibold tracking-widest uppercase mb-1">
                                         Posted on {dateFormat}
                                     </p>
@@ -145,7 +145,7 @@ const JobCardDetail = () => {
                                     </p>
                                 </div>
                                 <p className="text-sm font-semibold text-stone-500 mb-0.5">{data?.recruiterId?.companyName}</p>
-                                <h1 className="text-3xl font-black text-stone-900 leading-tight mb-4">
+                                <h1 className="text-3xl max-[400px]:text-2xl font-black text-stone-900 leading-tight mb-4">
                                     {data?.title}
                                 </h1>
                                 <div className="flex flex-wrap gap-2">

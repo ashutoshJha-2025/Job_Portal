@@ -164,8 +164,8 @@ const FindJob = () => {
             <div id="find-job-page" className="w-full h-full">
 
                 {/* filters */}
-                <div className="w-full h-[15%] bg-[rgb(20,20,20)] flex items-center justify-around px-10 border-t border-gray-600">
-                    <div className='flex items-center gap-3'>
+                <div className="w-full h-[15%] bg-[rgb(20,20,20)] flex items-center justify-around px-10 border-t border-gray-600 max-sm:px-2">
+                    <div className='flex items-center gap-3 max-sm:gap-1 max-[450px]:hidden'>
                         <div className='w-8 h-8 rounded-full border-2 border-[#363636] overflow-hidden flex items-center justify-center'>
                             <img src={searchIcon} alt="search-icon" className='w-5' />
                         </div>
@@ -177,9 +177,9 @@ const FindJob = () => {
                         />
                     </div>
 
-                    <div className='h-[60%] border border-[#363636]' />
+                    <div className='h-[60%] border border-[#363636] max-[450px]:hidden' />
 
-                    <div className='flex items-center gap-3'>
+                    <div className='flex items-center gap-3 max-sm:hidden'>
                         <div className='w-8 h-8 rounded-full border-2 border-[#363636] overflow-hidden flex items-center justify-center'>
                             <img src={locationIcon} alt="location-icon" className='w-5' />
                         </div>
@@ -191,7 +191,7 @@ const FindJob = () => {
                         />
                     </div>
 
-                    <div className='h-[60%] border border-[#363636]' />
+                    <div className='h-[60%] border border-[#363636] max-sm:hidden' />
 
                     <div className='flex items-center'>
                         <div className='w-8 h-8 rounded-full border-2 border-[#363636] overflow-hidden flex items-center justify-center'>
@@ -213,7 +213,7 @@ const FindJob = () => {
 
                     <div className='h-[60%] border border-[#363636]' />
 
-                    <div className="flex flex-col gap-3 items-center">
+                    <div className="flex flex-col gap-3 items-center max-md:hidden">
                         <div className="flex items-center justify-between gap-4">
                             <label
                                 htmlFor="salary-range"
@@ -245,22 +245,22 @@ const FindJob = () => {
                         </div>
                     </div>
 
-                    <div className='h-[60%] border border-[#363636]' />
+                    <div className='h-[60%] border border-[#363636] max-md:hidden' />
 
                     <div onClick={() => showInfo('Feature available soon')}>
-                        <LottieIcon animationData={enterIcon} className='pointer' />
+                        <LottieIcon animationData={enterIcon}  cursor='pointer' />
                     </div>
                 </div>
 
                 {/* job cards */}
                 <div className='w-full h-[85%] flex flex-col  gap-5 py-5 px-10'>
 
-                    <div className='flex gap-5 h-10 items-center '>
-                        <h1 className='text-[28px] font-bold text-black'>Recommended jobs</h1>
+                    <div className='flex sm:gap-5 max-sm:gap-3 h-10 items-center '>
+                        <h1 className='text-[28px] font-bold text-black max-sm:text-[20px] '>Recommended jobs</h1>
                         <span className=' border border-gray-700 rounded-full text-md px-3 py-1 text-black font-bold'>{allPost.length + defaultJobCards.length}</span>
                     </div>
 
-                    <div className='flex flex-wrap gap-10'>
+                    <div className='flex flex-wrap lg:gap-10 max-lg:gap-8 '>
 
 
                         {allPost.map((job, index) => (
