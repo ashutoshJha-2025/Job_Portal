@@ -9,7 +9,7 @@ import { jobApplicationRoutes } from './routes/jobApplicatio.routes.js'
 
 const app = express()
 app.use(cors({
-    origin: process.env.CORS_ORIGIN,
+    origin: 'https://job-portal-6gpwlpx4u-ashutoshjha-2025s-projects.vercel.app',
     credentials: true
 }))
 app.use(express.json())
