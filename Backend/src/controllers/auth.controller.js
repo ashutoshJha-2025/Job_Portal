@@ -1,8 +1,8 @@
-import { User } from "../models/user.model.js";
+import { User } from "../models/user.model.js"
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { jobSeeker } from "../models/jobseeker.model.js";
-import { recruiter } from "../models/recruiter.model.js";
+import { jobSeeker } from '../models/jobSeeker.model.js'
+import { recruiter } from "../models/recruiter.model.js"
 
 async function registerUser(req, res) {
     const { username, email, password, role } = req.body

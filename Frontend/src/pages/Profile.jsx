@@ -500,7 +500,7 @@ const Profile = () => {
 
                         </div>
                         {/* safe-area spacer for mobile */}
-                        <div className="sm:hidden h-4 flex-shrink-0" />
+                        <div className="sm:hidden h-4 shrink-0" />
                     </div>
                 </div>
             )}
