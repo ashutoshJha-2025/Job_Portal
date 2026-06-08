@@ -6,7 +6,7 @@ const AppliedJob = () => {
 
     const getMyAppliedJobs = async () => {
         try {
-            const result = await axios.get('http://localhost:5000/api/job-application/applied-jobs', { withCredentials: true })
+            const result = await axios.get(`${import.meta.env.VITE_API_URL}/api/job-application/applied-jobs`, { withCredentials: true })
             setAppliedJobs(result?.data?.jobs)
         } catch (error) {
             console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')

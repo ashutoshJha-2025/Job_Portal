@@ -31,7 +31,7 @@ const Profile = () => {
     }
     const getMyAppliedJobs = async () => {
         try {
-            const result = await axios.get('http://localhost:5000/api/job-application/applied-jobs', { withCredentials: true })
+            const result = await axios.get(`${import.meta.env.VITE_API_URL}/api/job-application/applied-jobs`, { withCredentials: true })
             setAppliedJobs(result?.data?.jobs)
         } catch (error) {
             console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')
@@ -39,7 +39,7 @@ const Profile = () => {
     }
     async function getMe() {
         try {
-            const response = await axios.get('http://localhost:5000/api/auth/get-me', { withCredentials: true })
+            const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/auth/get-me`, { withCredentials: true })
             setData(response?.data)
             setUser({
                 username: response?.data?.user?.username,
@@ -53,7 +53,7 @@ const Profile = () => {
 
     async function logout() {
         try {
-            const response = await axios.post('http://localhost:5000/api/auth/logout', {}, { withCredentials: true })
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/logout`, {}, { withCredentials: true })
             showSuccess('Logged out successfully')
             setUser({ username: null, role: null, location: null, businessSector: null })
             localStorage.removeItem('user')
@@ -102,7 +102,7 @@ const Profile = () => {
                 if (draft.businessSector) payload.businessSector = draft.businessSector
                 if (draft.companyName) payload.companyName = draft.companyName
 
-                const response = await axios.post('http://localhost:5000/api/update-user-info/recruiter', payload, {
+                const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/update-user-info/recruiter`, payload, {
                     withCredentials: true,
                 })
                 showSuccess(response?.data?.message)
@@ -116,7 +116,7 @@ const Profile = () => {
                     formData.append('resume', resumeFile)
                 }
 
-                const response = await axios.post('http://localhost:5000/api/update-user-info/job_seeker', formData, {
+                const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/update-user-info/job_seeker`, formData, {
                     withCredentials: true,
                 })
                 showSuccess(response?.data?.message)

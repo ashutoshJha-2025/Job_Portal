@@ -23,7 +23,7 @@ const JobCardDetail = () => {
     })
     const applyForJobPost = async () => {
         try {
-            const response = await axios.post('http://localhost:5000/api/job-application/apply', { jobPostId: data?._id }, {
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/job-application/apply`, { jobPostId: data?._id }, {
                 withCredentials: true,
             })
             showSuccess(response?.data?.message)
@@ -35,7 +35,7 @@ const JobCardDetail = () => {
 
     const getMyAppliedJobs = async () => {
         try {
-            const result = await axios.post('http://localhost:5000/api/job-application/applied-applicants', { PostId: data._id }, { withCredentials: true })
+            const result = await axios.post(`${import.meta.env.VITE_API_URL}/api/job-application/applied-applicants`, { PostId: data._id }, { withCredentials: true })
             setAppliedJobs(result?.data?.applicantsData)
         } catch (error) {
             console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')
@@ -48,7 +48,7 @@ const JobCardDetail = () => {
             return
         }
         try {
-            const result = await axios.post('http://localhost:5000/api/job-application/change-post-status', { postStatus: formData.postStatus, PostId: data?._id }, { withCredentials: true })
+            const result = await axios.post(`${import.meta.env.VITE_API_URL}/api/job-application/change-post-status`, { postStatus: formData.postStatus, PostId: data?._id }, { withCredentials: true })
             showSuccess(result?.data?.message)
             setFormData({ ...formData, postStatus: '' })
         } catch (error) {
@@ -62,7 +62,7 @@ const JobCardDetail = () => {
             return
         }
         try {
-            const result = await axios.post('http://localhost:5000/api/job-application/change-hiring-status', { applicantStatus: formData.applicantStatus, PostId: data?._id, applicantId: formData.applicantId }, { withCredentials: true })
+            const result = await axios.post(`${import.meta.env.VITE_API_URL}/api/job-application/change-hiring-status`, { applicantStatus: formData.applicantStatus, PostId: data?._id, applicantId: formData.applicantId }, { withCredentials: true })
             showSuccess(result?.data?.message)
             setFormData({ ...formData, applicantStatus: '', applicantId: '' })
         } catch (error) {

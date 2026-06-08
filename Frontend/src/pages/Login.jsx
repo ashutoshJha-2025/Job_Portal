@@ -10,7 +10,7 @@ const Login = () => {
 
     const sendData = async () => {
         try {
-            const result = await axios.post('http://localhost:5000/api/auth/login', formData, { withCredentials: true })
+            const result = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, formData, { withCredentials: true })
             showSuccess(result.data.message)
             setTimeout(() => {
                 navigate('/profile')

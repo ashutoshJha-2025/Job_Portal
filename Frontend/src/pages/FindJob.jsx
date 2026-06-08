@@ -151,7 +151,7 @@ const FindJob = () => {
 
     const getPosts = async () => {
         try {
-            const result = await axios.get('http://localhost:5000/api/job-post/get-all', { withCredentials: true })
+            const result = await axios.get(`${import.meta.env.VITE_API_URL}/api/job-post/get-all`, { withCredentials: true })
             setAllPost(result?.data?.allJobPost)
         } catch (error) {
             console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')

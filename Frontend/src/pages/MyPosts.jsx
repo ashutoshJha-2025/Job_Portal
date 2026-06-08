@@ -30,7 +30,7 @@ const MyPosts = () => {
 
     const saveProfile = async () => {
         try {
-            const response = await axios.post('http://localhost:5000/api/job-post/create', formData, {
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/job-post/create`, formData, {
                 withCredentials: true,
             })
             showSuccess(response?.data?.message)
@@ -42,7 +42,7 @@ const MyPosts = () => {
 
     const getPosts = async () => {
         try {
-            const result = await axios.get('http://localhost:5000/api/job-post/get-my', { withCredentials: true })
+            const result = await axios.get(`${import.meta.env.VITE_API_URL}/api/job-post/get-my`, { withCredentials: true })
             setGetMyPost(result?.data?.allMyJobPost)
         } catch (error) {
             console.log(error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || error.message || 'Invalid credentials')
