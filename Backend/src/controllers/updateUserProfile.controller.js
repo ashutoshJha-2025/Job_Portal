@@ -1,5 +1,5 @@
 import { recruiter } from "../models/recruiter.model.js";
-import { jobSeeker } from "../models/jobseeker.model.js";
+import { jobSeeker } from '../models/jobSeeker.model.js'
 import { uploadFile } from "../services/imagekit.service.js";
 
 async function updateRecruiterProfileInfo(req, res) {
