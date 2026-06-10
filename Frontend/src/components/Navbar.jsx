@@ -30,7 +30,6 @@ const Navbar = () => {
                     ) : (
                         <>
                             <NavButtons route='/applied-jobs' title='Applied jobs' />
-                            <NavButtons route='/ask-gemini' title='Ask Gemini' />
                         </>
                     )}
                 </div>
